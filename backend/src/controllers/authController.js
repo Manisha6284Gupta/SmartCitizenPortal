@@ -41,78 +41,6 @@ export const signup = async (req, res) => {
   }
 };
 
-// export const login = async (req, res) => {
-//   const { email, password } = req.body;
-
-//   try {
-//     // Find user (citizen, department, control)
-//     const user = await User.findOne({ email });
-//     if (!user) return res.status(400).json({ message: "User not found" });
-
-//     // For departments/control, maybe passwords are plain text
-//     let isPasswordValid = false;
-
-//     if (user.role === "citizen") {
-//       // citizens passwords are hashed
-//       isPasswordValid = await bcrypt.compare(password, user.password);
-//     } else {
-//       // department/control passwords are plain text
-//       isPasswordValid = password === user.password;
-//     }
-
-//     if (!isPasswordValid) return res.status(400).json({ message: "Invalid password" });
-
-//     const token = jwt.sign({
-//       id:user._id,
-//       role:user.role,
-//       department:user.department || null
-//     },
-//     process.env.JWT_SECRET,
-//     {expiresIn:"1d"}
-//   )
-
-//     // Successful login
-//     res.json({
-//       message: "Login successful",
-//       user: {
-//         id: user._id,
-//         name: user.name,
-//         email: user.email,
-//         role: user.role,
-//       },
-//     });
-//   } catch (err) {
-//     console.error(err);
-//     res.status(500).json({ message: "Server error" });
-//   }
-// };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export const login = async (req, res) => {
   const { email, password } = req.body;
 
@@ -132,15 +60,25 @@ export const login = async (req, res) => {
     }
 
     // Create JWT
-    const token = jwt.sign(
-      {
-        id: user._id,
-        role: user.role,
-        department: user.department || null
-      },
-      process.env.JWT_SECRET,
-      { expiresIn: "1d" }
-    );
+    // const token = jwt.sign(
+    //   {
+    //     id: user._id,
+    //     name:user.name,
+    //     email:user.email,
+    //     role: user.role,
+        
+    //     //  departmentId: user.departmentId || null
+    //   },
+    //   process.env.JWT_SECRET,
+    //   { expiresIn: "1d" }
+    // );
+    const token = jwt.sign({
+  id: user._id,
+  name: user.name,
+  email: user.email,
+  role: user.role,
+  departmentId: user.departmentId  || null // ✅ ADD THIS
+}, process.env.JWT_SECRET, { expiresIn: "1d" });
 
     // Send token as cookie
     res.cookie("token", token, {
@@ -157,7 +95,7 @@ export const login = async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
-        department: user.department || null
+        departmentId: user.departmentId || null
       }
     });
 
@@ -166,3 +104,58 @@ export const login = async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 };
+
+export const getCitizenProfile = async (req, res) => {
+  try{
+    const userId = req.user.id;
+    const user = await User.findById(userId).select("-password");
+    if (!user){
+      return res.status(404).json({message:"User not found"});
+    }
+    res.status(200).json({user})
+  }catch(error){
+    console.error(error);
+    res.status(500).json({message:"Server error"});
+  }
+};
+
+
+
+export const updateProfile = async (req, res) => {
+  try {
+    const citizenId = req.user.id;
+    const {name, phone, address} = req.body;
+    const updatedUser = await User.findByIdAndUpdate(
+      citizenId,
+      {name, phone, address},
+      {new: true}
+
+
+    ).select("-password");
+    res.status(200).json({
+      message : "Profile Updated successfully",
+      user:updatedUser,
+    });
+    
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({message : "Server Error"});
+    
+  }
+}
+
+
+export const logout = (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: false
+  });
+
+  res.status(200).json({
+    success: true,
+    message: "Logged out successfully"
+  });
+};
+
+

@@ -1,106 +1,98 @@
-// backend/controllers/dashboardController.js
+
 
 import Complaint from "../models/Complaint.js";
-import Department from "../models/Department.js";
 
 export const getDashboardData = async (req, res) => {
   try {
+    const user = req.user;
+    const now = new Date();
 
-    const user = req.user; // coming from verifyToken middleware
-    console.log("Logged user:", user);
+    console.log("🔐 [USER]", user);
 
-    // ================= CITIZEN DASHBOARD =================
+    let filter = {};
+
+    /* ================= ROLE FILTER ================= */
+
     if (user.role === "citizen") {
+      filter.citizenId = user.id;
 
-      const complaints = await Complaint
-        .find({ citizenId: user.id })
-        .populate("departmentId", "name")
-        .sort({ createdAt: -1 });
-
-      const stats = {
-        total: complaints.length,
-        pending: complaints.filter(c => c.status === "pending").length,
-        inProgress: complaints.filter(c => c.status === "in_progress").length,
-        resolved: complaints.filter(c => c.status === "resolved").length
-      };
-
-      return res.status(200).json({
-        stats,
-        complaints,
-        userName: user.email
-      });
+      console.log("👤 Citizen filter:", filter);
     }
 
-    // ================= DEPARTMENT DASHBOARD =================
     if (user.role === "department") {
-
-      // find department using name stored in user
-      const department = await Department.findOne({
-        name: user.department
-      });
-
-      console.log("Department found:", department);
-
-      if (!department) {
-        return res.status(404).json({
-          message: "Department not found"
+      if (!user.departmentId) {
+        return res.status(400).json({
+          success: false,
+          message: "Department missing in token"
         });
       }
 
-      const complaints = await Complaint
-        .find({ departmentId: department._id })
-        .populate("citizenId", "name email")
-        .sort({ createdAt: -1 });
+      // ✅ STRING MATCH (your current DB structure)
+      filter.departmentId = user.departmentId;
 
-      console.log("Complaints found:", complaints.length);
-
-      const stats = {
-        total: complaints.length,
-        pending: complaints.filter(c => c.status === "pending").length,
-        inProgress: complaints.filter(c => c.status === "in_progress").length,
-        resolved: complaints.filter(c => c.status === "resolved").length
-      };
-
-      return res.status(200).json({
-        stats,
-        complaints,
-        department: department.name,
-        userName: user.email
-      });
+      console.log("🏢 Department filter:", filter);
     }
 
-    // ================= CONTROL ROOM DASHBOARD =================
-    if (user.role === "control") {
+    /* ================= FETCH ================= */
 
-      const complaints = await Complaint
-        .find()
-        .populate("citizenId", "name email")
-        .populate("departmentId", "name")
-        .sort({ createdAt: -1 });
+    console.log("📦 Final Query:", filter);
 
-      const stats = {
-        total: complaints.length,
-        pending: complaints.filter(c => c.status === "pending").length,
-        inProgress: complaints.filter(c => c.status === "in_progress").length,
-        resolved: complaints.filter
-        (c => c.status === "resolved").length
+    const complaints = await Complaint.find(filter)
+      .populate("citizenId", "name email")
+      .sort({ createdAt: -1 });
+
+    console.log("📊 Complaints:", complaints.length);
+
+    /* ================= PROCESS ================= */
+
+    const updatedComplaints = complaints.map((c) => {
+      let status = c.status;
+      let delayDays = 0;
+
+      if (status !== "resolved" && c.deadline && now > c.deadline) {
+        status = "overdue";
+
+        delayDays = Math.floor(
+          (now - new Date(c.deadline)) / (1000 * 60 * 60 * 24)
+        );
+      }
+
+      return {
+        ...c.toObject(),
+        status,
+        delayDays
       };
+    });
 
-      return res.status(200).json({
-        stats,
-        complaints,
-        userName: user.email
-      });
-    }
+    /* ================= STATS ================= */
 
-    return res.status(403).json({
-      message: "Unauthorized role"
+    const stats = {
+      total: updatedComplaints.length,
+      pending: updatedComplaints.filter(c => c.status === "pending").length,
+      inProgress: updatedComplaints.filter(c => c.status === "in_progress").length,
+      resolved: updatedComplaints.filter(c => c.status === "resolved").length,
+      overdue: updatedComplaints.filter(c => c.status === "overdue").length
+    };
+
+    console.log("📊 Stats:", stats);
+
+    /* ================= RESPONSE ================= */
+
+    return res.status(200).json({
+      success: true,
+      stats,
+      complaints: updatedComplaints,
+      userName: user.email,
+      role: user.role
     });
 
   } catch (error) {
-    console.error("Dashboard Error:", error);
-    res.status(500).json({
-      message: "Server error while fetching dashboard data"
+    console.error("❌ Dashboard Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message
     });
   }
 };

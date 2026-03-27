@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 function Register() {
   const [role, setRole] = useState("citizen"); // Default role
@@ -14,26 +15,14 @@ function Register() {
 
   const navigate = useNavigate();
 
-  // const handleSignup = (e) => {
-  //   e.preventDefault();
-
-  //   if (!email || !password || (role === "citizen" && (!name || !phone || !address))) {
-  //     alert("Please fill in all required fields");
-  //     return;
-  //   }
-
-  //   // TODO: Replace with actual API call to register user
-  //   console.log({ role, name, email, phone, password, address });
-
-  //   alert("Signup successful! Please login.");
-  //   navigate("/login");
-  // };
+  
 
   const handleSignup = async (e) => {
     e.preventDefault();
 
     if (!email || !password || (role === "citizen" && (!name || !phone || !address))) {
-    alert("Please fill in all required fields");
+      toast.success("Please fill in all required fields");
+    // alert("Please fill in all required fields");
     return;
   }
     try {
@@ -46,7 +35,8 @@ function Register() {
 
     }catch(error){
       console.error(error);
-      alert("Signup failed");
+      toast.error("Signup failed");
+      // alert("Signup failed");
       
     }
   }

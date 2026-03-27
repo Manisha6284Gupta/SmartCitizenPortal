@@ -20,7 +20,7 @@ function DepartmentProfile() {
         const res = await axios.get(
           "http://localhost:3000/api/department/profile",
           {
-            withCredentials: true // 🍪 send cookies automatically
+            withCredentials: true //  send cookies automatically
           }
         );
 

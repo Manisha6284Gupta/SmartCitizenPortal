@@ -1,65 +1,70 @@
+
+// import React from "react";
+// import ComplaintRow from "./ComplaintRow";
+
+// function ComplaintTable({ complaints }) {
+//   return (
+//     <div className="overflow-x-auto bg-white p-4 rounded-lg shadow">
+      
+//       <table className="min-w-full divide-y divide-gray-200">
+//         <thead className="bg-gray-100">
+//           <tr className="text-center text-gray-700 uppercase text-sm">
+//             <th className="p-3">App. No.</th>
+//              <th className="p-3">Date Of Complaint</th>
+//             <th className="p-3">Title</th>
+//             <th className="p-3">Citizen</th>
+//             <th className="p-3">Location</th>
+//             <th className="p-3">Image</th>
+//             <th className="p-3">Status</th>
+//              <th className="p-3">Take action</th>
+//           </tr>
+//         </thead>
+//          <tbody className="divide-y divide-gray-200">
+//           {complaints.map((c) => (
+//             <ComplaintRow key={c._id} complaint={c} />
+//           ))}
+//         </tbody>
+//       </table>
+//     </div>
+//   );
+// }
+
+// export default ComplaintTable;
+
+
 import React from "react";
+import ComplaintRow from "./ComplaintRow";
 
-function ComplaintRow({ complaint }) {
+function ComplaintTable({ complaints }) {
   return (
-    <tr className="text-center hover:bg-gray-50 transition">
+    <div className="overflow-x-auto bg-white p-4 rounded-lg shadow">
+      <table className="min-w-full divide-y divide-gray-200">
+        {/* Table Header */}
+        <thead className="bg-gray-100 sticky top-0 z-10">
+          <tr className="text-center text-gray-700 uppercase text-sm">
+            <th className="p-3">App. No.</th>
+            <th className="p-3">Date Of Complaint</th>
+            <th className="p-3">Title</th>
+            <th className="p-3">Citizen</th>
+            <th className="p-3">Location</th>
+            <th className="p-3">Image</th>
+            <th className="p-3">Status</th>
+            <th className="p-3">Take Action</th>
+          </tr>
+        </thead>
 
-      {/* Title */}
-      <td className="p-3 border">
-        {complaint.title}
-      </td>
-
-      {/* Citizen Name */}
-      <td className="p-3 border">
-        {complaint.citizenId?.name || "Citizen"}
-      </td>
-
-      {/* Location */}
-      <td className="p-3 border">
-        <a
-          href={`https://www.google.com/maps?q=${complaint.location}`}
-          target="_blank"
-          rel="noreferrer"
-          className="text-blue-600 underline"
+        {/* Table Body with Scroll */}
+        <tbody
+          className="divide-y divide-gray-200 overflow-y-auto"
+          style={{ maxHeight: "400px" }} // Adjust the height as necessary
         >
-          View Map
-        </a>
-      </td>
-
-      {/* Image */}
-      <td className="p-3 border">
-        <img
-          src={`http://localhost:3000/uploads/${complaint.image}`}
-          alt="complaint"
-          className="w-16 h-16 object-cover mx-auto rounded"
-        />
-      </td>
-
-      {/* Status */}
-      <td className="p-3 border font-semibold">
-
-        {complaint.status === "pending" && (
-          <span className="px-3 py-1 rounded bg-yellow-100 text-yellow-600">
-            Pending
-          </span>
-        )}
-
-        {complaint.status === "in_progress" && (
-          <span className="px-3 py-1 rounded bg-orange-100 text-orange-600">
-            In Progress
-          </span>
-        )}
-
-        {complaint.status === "resolved" && (
-          <span className="px-3 py-1 rounded bg-green-100 text-green-600">
-            Resolved
-          </span>
-        )}
-
-      </td>
-
-    </tr>
+          {complaints.map((c) => (
+            <ComplaintRow key={c._id} complaint={c} />
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
-export default ComplaintRow;
+export default ComplaintTable;

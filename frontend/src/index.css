@@ -1,2 +1,47 @@
 @import "tailwindcss";
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+.perspective{
+  perspective:1000px;
 
+}
+.rotate-y-180{
+  transform: rotateY(180dg)
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* Tooltip styles */
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 200px; /* Set a max width for the tooltip */
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  text-align: center;
+  border-radius: 5px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* Position above the text */
+  left: 50%;
+  margin-left: -100px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}

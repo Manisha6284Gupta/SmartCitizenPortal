@@ -5,18 +5,40 @@ const departmentSchema = new mongoose.Schema({
     type: String,
     required: true
   },
-  location: String,
-  headId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User"
+  email:{
+    type:String,
   },
-  createdAt: {
-    type: Date,
-    default: Date.now
-  }
-});
+  phone:{
+    type:String,
+  },
+  headOfficer:{
+    type:String,
+  },
+  description:{
+    type:String,
+  },
+  status:{
+    type:String,
+  },
+  sla:{
+  low:{type:Number, default:5},
+  medium:{type:Number, default:3},
+  high:{type:Number,default:1}
 
-// ✅ Safe model definition
+},
+priorityRules:{
+  type:Map,
+  of:String
+}
+
+
+}
+
+
+  
+);
+
+//  Safe model definition
 const Department = mongoose.models.Department || mongoose.model("Department", departmentSchema);
 
 export default Department;

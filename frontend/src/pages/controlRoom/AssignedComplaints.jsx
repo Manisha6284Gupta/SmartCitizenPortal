@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import Navbar from "../../components/common/Navbar";
+// import Navbar from "../../components/common/Navbar";
+import toast from "react-hot-toast";
 
 function AssignedComplaints() {
   const [complaints, setComplaints] = useState([]);
@@ -32,7 +33,7 @@ function AssignedComplaints() {
     const department = selectedDepartment[id];
 
     if (!department) {
-      alert("Please select a department");
+      toast.error("Please select a department");
       return;
     }
 
@@ -41,20 +42,20 @@ function AssignedComplaints() {
         department,
       });
 
-      alert("Complaint assigned successfully");
+      toast.success("Complaint assigned successfully");
       fetchComplaints();
     } catch (error) {
       console.error(error);
-      alert("Error assigning complaint");
+      toast.error("Error assigning complaint");
     }
   };
 
   return (
     <div>
-      <Navbar />
+      {/* <Navbar /> */}
 
       <div className="p-6">
-        <h1 className="text-2xl font-bold mb-6">Assign Complaints</h1>
+        {/* <h1 className="text-2xl font-bold mb-6">Assign Complaints</h1> */}
 
         <div className="grid gap-6">
           {complaints.map((complaint) => (

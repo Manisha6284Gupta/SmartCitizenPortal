@@ -5,6 +5,7 @@ import axios from "axios";
 import { AuthContext } from "../../context/AuthContext";
 
 import { useContext } from "react";
+import toast from "react-hot-toast";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -37,12 +38,12 @@ function Login() {
       const user = res.data.user;
       console.log("Logged in user:", user);
       login(user);
-
-      alert("Login successful!");
+      toast.success("Login successful!");
+      // alert("Login successful!");
 
       // Redirect based on role
       if (user.role === "citizen") {
-        navigate("/citizen-dashboard");
+        navigate("/citizen-report-dashboard");
       } else if (user.role === "department") {
         navigate("/department-report-dashboard");
       } else if (user.role === "control_room") {
@@ -53,9 +54,10 @@ function Login() {
 
     } catch (error) {
       console.error(error.response?.data || error.message);
-      alert(
-        "Login failed: " + (error.response?.data?.message || "Server error")
-      );
+      // alert(
+      //   "Login failed: " + (error.response?.data?.message || "Server error")
+      // );
+      toast.success("Login failed:" + error.response?.data?.message || "Server error");
     } finally {
       setLoading(false);
     }

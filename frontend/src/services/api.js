@@ -1,41 +1,39 @@
-import axios from 'axios';
+// // utils/api.js
+// import axios from "axios";
 
-const API_BASE_URL = 'http://example.com/api';
+// const API = axios.create({
+//   baseURL: "http://localhost:3000/api",
+//   withCredentials: true, // 🔥 important for cookies
+// });
 
-// Login
-export const loginUser = async (email , password) => {
-    try{
-        const response = await axios.post(`${API_BASE_URL}/login`, {email, password});
-        return response.data;
+// export default API;
 
-    }catch(error){
-        console.error('Login error', error);
-    }
+
+import axiosInstance from "../utils/axiosInstance";
+
+// 🔐 Login
+export const loginUser = async (email, password) => {
+  const res = await axiosInstance.post("/auth/login", {
+    email,
+    password,
+  });
+  return res.data;
 };
 
-// Register
-export const registerUser = async(userData) => {
-    try {
-        const response = await axios.post(`${API_BASE_URL}/register`, userData);
-        return response.data;
+// 📝 Register
+export const registerUser = async (userData) => {
+  const res = await axiosInstance.post("/auth/register", userData);
+  return res.data;
+};
 
-    }catch(error){
-        console.error('Registratin error', error);
-        throw error;
+// 🚪 Logout
+export const logoutUser = async () => {
+  const res = await axiosInstance.post("/auth/logout");
+  return res.data;
+};
 
-        
-    }
-}
-
-export const getUserProfile = async (token) => {
-    try{
-        const response = await axios.get(`${API_BASE_URL}/profile`, {
-            headers:{Authorization:`Beare ${token}`},
-        });
-        return response.data;
-    }catch(error){
-        console.error('Profile fetch error:', error);
-        throw error;
-    }
-
+// 👤 Get Profile (for auth check)
+export const getProfile = async () => {
+  const res = await axiosInstance.get("/auth/citizen-profile");
+  return res.data;
 };

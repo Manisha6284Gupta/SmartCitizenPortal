@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import Navbar from "../../components/common/Navbar";
+// import Navbar from "../../components/common/Navbar";
 
 function Reports() {
 
@@ -35,7 +35,7 @@ function Reports() {
 
   return (
     <div>
-      <Navbar />
+      {/* <Navbar /> */}
 
       <div className="p-6">
         <h1 className="text-2xl font-bold mb-6">Complaint Reports</h1>

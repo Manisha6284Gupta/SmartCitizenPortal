@@ -1,6 +1,5 @@
 import React from 'react';
 
-// Single-page component implementing the Smart Citizen Complaint Portal landing page
 function Home() {
   const currentYear = new Date().getFullYear();
 
@@ -26,16 +25,18 @@ function Home() {
       {/* 1. Header Section */}
       <header className="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-50">
         <nav className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-gray-900">
-              Citizen<span className="text-blue-600">Portal</span>
-            </span>
-          </div>
+          <div className="flex items-center gap-3">
+  <img 
+    src="/logoNew.png" 
+    alt="Citizen Portal Logo" 
+    className="h-10 w-auto object-contain"
+  />
+</div>
           <div className="flex items-center gap-6">
             <ul className="flex items-center gap-6">
               <li><a href="/" className="text-gray-700 hover:text-blue-600 transition font-medium">Home</a></li>
-              <li><a href="/report" className="text-gray-700 hover:text-blue-600 transition font-medium">Report Issue</a></li>
-              <li><a href="/track" className="text-gray-700 hover:text-blue-600 transition font-medium">Track Complaint</a></li>
+              <li><a href="/login" className="text-gray-700 hover:text-blue-600 transition font-medium">Report Issue</a></li>
+              <li><a href="/login" className="text-gray-700 hover:text-blue-600 transition font-medium">Track Complaint</a></li>
               <li><a href="/about" className="text-gray-700 hover:text-blue-600 transition font-medium">About Us</a></li>
             </ul>
             <a href="/login" className="bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 transition font-medium">Login</a>

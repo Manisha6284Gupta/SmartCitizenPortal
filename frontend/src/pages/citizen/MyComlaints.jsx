@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import CitizenNavbar from "../../components/common/CitizenNavbar";
+import toast from "react-hot-toast";
 
 function MyComplaints() {
 
@@ -15,7 +16,7 @@ function MyComplaints() {
         const res = await axios.get(
           "http://localhost:3000/api/issues",
           {
-            withCredentials: true   // 🍪 send cookie automatically
+            withCredentials: true  
           }
         );
 
@@ -23,7 +24,9 @@ function MyComplaints() {
 
       } catch (error) {
         console.error(error.response?.data || error.message);
-        alert("Failed to fetch complaints");
+        toast.success("Failed to fetch complaints");
+
+        // alert("Failed to fetch complaints");
       } finally {
         setLoading(false);
       }

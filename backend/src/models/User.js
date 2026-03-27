@@ -20,14 +20,14 @@ const userSchema = new mongoose.Schema({
         enum:["citizen", "department", "control_room"],
         required: true
     },
-    // departmentId : {
-    //     type:mongoose.Schema.Types.ObjectId,
-    //     ref: "Department"
-    // },
-    department : {
-        type:String,
-        default:null
-    }
+    departmentId : {
+        type:mongoose.Schema.Types.ObjectId,
+        ref: "Department"
+    },
+    // department : {
+    //     type:String,
+    //     default:null
+    // }
 })
 
 export default mongoose.model("User", userSchema);

@@ -1,44 +1,3 @@
-// import React from "react";
-// import { Routes, Route } from "react-router-dom";
-// import Home from "../pages/citizen/Home";
-// import Login from "../pages/citizen/Login";
-// import Register from "../pages/citizen/Register";
-// import CitizenDashboard from "../pages/citizen/CitizenDashboard";
-// import ReportIssue from "../pages/citizen/ReportIssue";
-// import AboutUs from "../components/common/AboutUs";
-// import MyComplaints from "../pages/citizen/MyComlaints";
-// // import Profile from "../pages/citizen/Profile";
-// import ControlLogin from "../pages/controlRoom/ControlLogin";
-// import CitizenReportDashboard from "../pages/citizen/CitizenReportDashboard";
-// import CitizenProfile from "../pages/citizen/CitizenProfile";
-
-// import DepartmentDashboard from "../pages/department/DepartmentDashboard";
-
-// function AppRoutes() {
-//   return (
-//     <Routes>
-//       <Route path="/" element={<Home />} />
-//       <Route path="/login" element={<Login />} />
-//       <Route path="/register" element={<Register />} />
-//       <Route path="/citizen-dashboard" element={< CitizenDashboard/>} />
-//       <Route path="/submit-complaint" element={< ReportIssue/>} />
-//        <Route path="/about" element={< AboutUs/>} />
-//        <Route path="/my-complaints" element={< MyComplaints/>} />
-//         <Route path="/citizen-profile" element={< CitizenProfile/>} />
-
-       
-//        <Route path="/control-room-login" element={< ControlLogin/>} />
-//        <Route path="/citizen-report-dashboard" element={< CitizenReportDashboard/>} />
-//        <Route path="/department-dashboard" element={< DepartmentDashboard/>} />
-
-//        {/* Depart routes */}
-//       {/* Add more routes here later */}
-//     </Routes>
-//   );
-// }
-
-// export default AppRoutes;
-
 
 
 // src/routes/AppRoutes.jsx
@@ -60,6 +19,14 @@ import CitizenReportDashboard from "../pages/citizen/CitizenReportDashboard";
 
 import DepartmentDashboard from "../pages/department/DepartmentDashboard";
 import DepartmentProfile from "../pages/department/DepartmentProfile";
+
+import UpdateComplaintStatus from "../components/dashboard/UpdateComplaintStatus";
+import ControlDashboard from "../pages/controlRoom/ControlDashboard";
+import ReassignAction from "../components/controlRoom/ReassignAction";
+import EditDepartmentInfo from "../pages/controlRoom/EditDepartmentInfo";
+// import EditCompliant from "../pages/citizen/EditCompliant";
+import EditComplaint from "../pages/citizen/EditComplaint";
+
 
 function AppRoutes() {
   return (
@@ -112,6 +79,14 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/edit-complaint/:id"
+        element={
+          <ProtectedRoute allowedRoles={["citizen"]}>
+          <EditComplaint/>
+          </ProtectedRoute>
+        }
+      />
 
       {/* Department Dashboard */}
       <Route
@@ -135,7 +110,46 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-
+<Route
+  path="/complaints/update-status/:id"
+  element={
+    <ProtectedRoute allowedRoles={["department"]}>
+      <UpdateComplaintStatus />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/control-dashboard"
+  element={
+    <ProtectedRoute allowedRoles={["control_room"]}>
+      <ControlDashboard />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/complaints/reassign/:id"
+  element={
+    <ProtectedRoute allowedRoles={["control_room"]}>
+      <ReassignAction />
+    </ProtectedRoute>
+  }
+/>
+{/* <Route
+  path="/edit-department-info/"
+  element={
+    <ProtectedRoute allowedRoles={["control_room"]}>
+      <EditDepartmentInfo />
+    </ProtectedRoute>
+  }
+/> */}
+<Route
+  path="/control-dashboard/edit-department-info"
+  element={
+    <ProtectedRoute allowedRoles={["control_room"]}>
+      <EditDepartmentInfo />
+    </ProtectedRoute>
+  }
+/>
 
       {/* You can add control room dashboard similarly */}
     </Routes>
